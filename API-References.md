@@ -13,7 +13,7 @@ First, you should create an instance of Flow:
 ```
 var flow=new malache.Flow;
 ```
-#### add()
+#### add(Function)
 you should use this method to add a step like below:
 
 ```
