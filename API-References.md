@@ -13,3 +13,22 @@ First, you should create an instance of Flow:
 ```
 var flow=new malache.Flow;
 ```
+#### add()
+you should use this method to add a step like below:
+
+```
+flow.add(function()
+{
+    //...
+});
+```
+this supports chain calls, so you can use it like this:
+```
+flow.add(function()
+{
+    //...
+}).add(function()
+{
+    //...
+});
+```
