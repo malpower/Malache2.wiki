@@ -32,3 +32,44 @@ flow.add(function()
     //...
 });
 ```
+
+#### start()
+After you added all your steps into flow, you should call this method to start it up like below:
+```
+flow.add(function()
+{
+    //...
+}).add(function()
+{
+    //...
+}).start();
+```
+
+#### next()
+This methods will call the next step of the flow, you should use it like this:
+```
+var a=new Object;
+flow.add(function()
+{
+    a.ok=1;
+    this.next();
+}).add(function()
+{
+    var that=this;
+    setTimeout(function()
+    {
+        a.ko=100;
+        that.next();
+    },1000);
+}).add(function()
+{
+    console.log(a);
+}).start();
+
+```
+#### finish()
+In your last step, you should call this method to clear the flow, it doesn't receive any argument.
+
+
+
+
