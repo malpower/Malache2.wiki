@@ -47,7 +47,7 @@ flow.add(function()
 
 #### next()
 This methods will call the next step of the flow, you should use it like this:
-```
+```javascript
 var a=new Object;
 flow.add(function()
 {
