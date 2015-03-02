@@ -1,9 +1,9 @@
 ## Malache
 
-### require()
+### require(String)
 this is referred to require() of node.
 
-### loadPlug(module)
+### loadPlug(String)
 use require() to load the "module" in Plugs folder.
 
 ### Flow
