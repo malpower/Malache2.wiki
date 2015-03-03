@@ -10,20 +10,20 @@ use require() to load the "module" in Plugs folder.
 This is a class for optimizing the structure of activities code.
 With this, we can kill the deep callbacks.
 First, you should create an instance of Flow:
-```
+```javascript
 var flow=new malache.Flow;
 ```
 #### add(Function)
 you should use this method to add a step like below:
 
-```
+```javascript
 flow.add(function()
 {
     //...
 });
 ```
 this supports chain calls, so you can use it like this:
-```
+```javascript
 flow.add(function()
 {
     //...
@@ -35,7 +35,7 @@ flow.add(function()
 
 #### start()
 After you added all your steps into flow, you should call this method to start it up like below:
-```
+```javascript
 flow.add(function()
 {
     //...
@@ -46,7 +46,7 @@ flow.add(function()
 ```
 
 #### next()
-This methods will call the next step of the flow, you should use it like this:
+This method will call the next step of the flow, you should use it like this:
 ```javascript
 var a=new Object;
 flow.add(function()
