@@ -83,6 +83,20 @@ In your last step, you should call this method to clear the flow, it doesn't rec
 ##Response
 This class is used for respond content to client.
 you can use its instance named "response" in activities.
+
+
+
+
+###render(Object data, [String template])
+This method will render data with template and send the render result to client.
+The second parameter is optional, if not set, this method will use the template which has the same prefix filename of this activity to render.
+
+```javascript
+response.render({bob: 20,alex: 21},"age_report.xml");
+```
+
+
+
 ###statusCode
 This is a data member to specify the response status status code.
 To see HTTP document to know the meaning of the value.
