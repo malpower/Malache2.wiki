@@ -94,6 +94,17 @@ The second parameter is optional, if not set, this method will use the template 
 ```javascript
 response.render({bob: 20,alex: 21},"age_report.xml");
 ```
+And then, in /Templates/age_report.xml, you can use the data:
+
+```html
+<html>
+<body>
+<h1>Age Report</h1>
+Bob's age: <%=bob%><br />
+Alex's age: <%=alex%>
+</body>
+</html>
+```
 
 
 
