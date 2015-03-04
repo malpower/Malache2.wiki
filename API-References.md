@@ -1,9 +1,17 @@
-## Malache
+#API References
+All these APIs can be used in activities.
 
-### require(String)
+
+
+
+## Malache
+This is a class which can help you to create activities, you can use it's instance in activities directly.
+The variable name of it's instance is "malache".
+
+### require(String module)
 this is referred to require() of node.
 
-### loadPlug(String)
+### loadPlug(String module)
 use require() to load the "module" in Plugs folder.
 
 ### Flow
@@ -13,7 +21,7 @@ First, you should create an instance of Flow:
 ```javascript
 var flow=new malache.Flow;
 ```
-#### add(Function)
+#### add(Function step)
 you should use this method to add a step like below:
 
 ```javascript
@@ -72,4 +80,95 @@ In your last step, you should call this method to clear the flow, it doesn't rec
 
 
 
+##Response
+This class is used for respond content to client.
+you can use it's instance named "response" in activities.
+###statusCode
+This is a data member to specify the response status status code.
+To see HTTP document to know the meaning of the value.
+```javascript
+response.statusCode=200;
+```
 
+###getClient()
+This method returns socket of client directly, it is not  recommended.
+```javascript
+var sock=response.getClient();
+sock.write("TEST");
+```
+
+
+###headers
+This is an object that allows you to set http response headers.
+```javascript
+response.headers["Content-Type"]="text/html;charset=utf-8";
+```
+
+
+###redirect(String url)
+This method responds a 302 content to the client, that the client will redirect into the url you set as the parameter you putted into this method.
+
+```javascript
+response.redirect("/abc.html");
+```
+
+###error(Object error)
+This method responds a 500 content to the client, message column and stack message in the object you putted into this method will be sent to client.
+
+```javascript
+response.error({message: "YOU GOT ERROR", stack: "at main.js: 30"});
+```
+
+###setCookie(String cookieName,String cookieValue)
+Add a cookie to the client.
+
+```javascript
+response.setCookie("mdate",(new Date).getTime());
+```
+
+
+###sendHeaders()
+Send the headers first to the client.
+Be attention, after you using this method, you can use end() method in the activity, you should use sendBuffer() method to respond data manually.
+
+```javascript
+response.sendHeaders();
+```
+
+###sendBuffer([Buffer | String] buff)
+Send a buffer or string to the client.
+Be attention, before you use this method, you should call sendHeaders() method manually first.
+
+```javascript
+var fs=require("fs");
+fs.readFile(home+"/images/ok.jpg","binary",function(chunk)
+{
+    response.sendHeaders();
+    response.sendBuffer(chunk);
+});
+```
+
+
+###write([Buffer | String] buff)
+Use this method to append a peace of data into response queue, it will not send the data to client immediately.
+In fact, all the data you appended into response queue will be sent after you call end() method.
+
+```javascript
+for (var i=0;i<100;i++)
+{
+    response.write("!");
+}
+```
+
+
+###end()
+This method will send headers and the content of response queue to client, and after using this method, response will become invalid.
+
+
+```javascript
+for (var i=0;i<100;i++)
+{
+    response.write("!");
+}
+response.end();
+```
