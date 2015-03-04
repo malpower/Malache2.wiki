@@ -105,6 +105,7 @@ Alex's age: <%=alex%>
 </body>
 </html>
 ```
+!See EJS's [documents](http://www.embeddedjs.com/) for grammar details
 
 
 
