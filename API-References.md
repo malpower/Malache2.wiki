@@ -6,7 +6,7 @@ All these APIs can be used in activities.
 
 ## Malache
 This is a class which can help you to create activities, you can use it's instance in activities directly.
-The variable name of it's instance is "malache".
+The variable name of its instance is "malache".
 
 ### require(String module)
 this is referred to require() of node.
@@ -82,7 +82,7 @@ In your last step, you should call this method to clear the flow, it doesn't rec
 
 ##Response
 This class is used for respond content to client.
-you can use it's instance named "response" in activities.
+you can use its instance named "response" in activities.
 ###statusCode
 This is a data member to specify the response status status code.
 To see HTTP document to know the meaning of the value.
@@ -171,4 +171,118 @@ for (var i=0;i<100;i++)
     response.write("!");
 }
 response.end();
+```
+
+
+##Request
+The instance of this class contains the data requested from client.
+you can use its instance named "request" in activities.
+
+
+
+###method
+This is a string, it's the request method of this request.
+
+```javascript
+console.log(request.method);
+//GET, POST or others.
+```
+
+
+###url
+This is a string, it's the request url.
+
+
+
+###version
+This is a string, it's the request http version.
+
+
+
+###remoteAddress
+This is remote ip addres of this request.
+
+
+
+###remotePort
+This is remote request port, it's a number.
+
+
+
+
+###headers
+This is an object, it refers to request headers.
+
+```javascript
+console.log(request.headers["Content-Length"]);
+```
+
+
+###getPostBuffer()
+This method returns the content of this request, it's a buffer.
+
+```javascript
+console.log(request.getPostBuffer().toString());
+```
+
+
+###cookies
+This is an object that contains the client cookies, you can read them like this:
+
+```javascript
+console.log(request.cookies["mdate"]);
+```
+
+
+
+##Session
+This is an object to save the session data.
+
+```javascript
+session["OK"]=true;
+console.log(session["OK"]);
+```
+
+
+
+##Sharer
+This class is for sharing data between all sessions, all domains.
+Use it carefully.
+You can use "sharer" as its variable name in activities directly.
+
+###setKey(String keyName, Any keyValue, Function callback)
+Set a value with the name set as keyName in sharer, after finishing, callback will be invoked.
+
+```javascript
+sharer.setKey("malpower","kakoyiiiiii",function()
+{
+    //do something.
+});
+```
+
+
+###getKey(String keyName, Function callback)
+Get a value from sharer, use callback to receive the data.
+
+```javascript
+sharer.getKey("malpower",function(data)
+{
+    console.log(data);
+});
+```
+
+
+
+
+##home
+This is an environment variable in activities.
+It refers to /site/YOUR CURRENT SITE/Templates
+
+```javascript
+var fs=require("fs");
+var pic=fs.readFileSync(home+"/images/ok.jpg","binary");
+response.headers["Content-Length"]=pic.length;
+response.headers["Content-Type"]="image/jpeg";
+response.sendHeaders();
+response.sendBuffer(pic);
 ```
