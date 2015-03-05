@@ -206,6 +206,18 @@ you can use its instance named "request" in activities.
 
 
 
+###GET
+This is an object contains the parameters from GET method.
+
+
+###parameters
+This is an object contains all the parameters from the client whatever it is GET or POST.
+
+
+###POST
+This is an object contains the parameters from POST method.
+
+
 ###method
 This is a string, it's the request method of this request.
 
