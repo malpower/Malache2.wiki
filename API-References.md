@@ -317,7 +317,7 @@ This is an environment variable in activities.
 It refers to /site/YOUR CURRENT SITE/Templates
 
 ```javascript
-var fs=require("fs");
+var fs=malache.require("fs");
 var pic=fs.readFileSync(home+"/images/ok.jpg","binary");
 response.headers["Content-Length"]=pic.length;
 response.headers["Content-Type"]="image/jpeg";
